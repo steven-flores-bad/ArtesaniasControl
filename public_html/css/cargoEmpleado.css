@@ -1,0 +1,44 @@
+/* Estilo base del botón Guardar/Registrar */
+.btn-primary {
+    background-color: #003366; /* Azul más oscuro */
+    color: white;
+    border-color: #003366;
+    transition: all 0.3s ease, box-shadow 0.3s ease; /* Agrega animación suave */
+}
+
+/* Efecto hover (cursor encima) */
+.btn-primary:hover {
+    background-color: #002855; /* Azul más intenso */
+    border-color: #002855;
+    transform: scale(1.05); /* Aumenta ligeramente el tamaño */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Agrega sombra */
+}
+
+/* Efecto al hacer clic */
+.btn-primary:active {
+    transform: scale(0.95); /* Reduce ligeramente el tamaño */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Reduce la sombra */
+}
+
+/* Estilo base del botón Cancelar */
+.btn-danger {
+    background-color: #D32F2F; /* Rojo oscuro */
+    color: white;
+    border-color: #D32F2F;
+    transition: all 0.3s ease, box-shadow 0.3s ease; /* Agrega animación suave */
+}
+
+/* Efecto hover (cursor encima) */
+.btn-danger:hover {
+    background-color: #B71C1C; /* Rojo más intenso */
+    border-color: #B71C1C;
+    transform: scale(1.05); /* Aumenta ligeramente el tamaño */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Agrega sombra */
+}
+
+/* Efecto al hacer clic */
+.btn-danger:active {
+    transform: scale(0.95); /* Reduce ligeramente el tamaño */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Reduce la sombra */
+}
+

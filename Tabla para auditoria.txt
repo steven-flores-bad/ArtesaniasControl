@@ -1,0 +1,10 @@
+CREATE TABLE log_operaciones (
+    id_log INT AUTO_INCREMENT PRIMARY KEY,
+    tabla_afectada VARCHAR(50) NOT NULL,
+    id_registro_afectado VARCHAR(50) NULL,
+    tipo_operacion ENUM('Inserto', 'Actualizo', 'Elimino') NOT NULL,
+    datos_anteriores JSON NULL,
+    datos_nuevos JSON NULL,
+    fecha_operacion DATETIME DEFAULT CURRENT_TIMESTAMP,
+    usuario VARCHAR(100) NULL
+);

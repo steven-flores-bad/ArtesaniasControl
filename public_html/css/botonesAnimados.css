@@ -1,0 +1,52 @@
+/* Estilos para botones personalizados */
+.boton-agregar {
+    background-color:#8B4513 ; /* Marrón cálido */
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.boton-agregar:hover {
+    background-color:#A0522D ; /* Más oscuro al pasar mouse */
+    transform: scale(1.05);
+}
+
+/* Botón Productos */
+.boton-productos {
+    background-color: #8B4513;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.boton-productos:hover {
+    background-color: #A0522D;
+    transform: scale(1.05);
+}
+
+
+
+
+/* BOTON CLIENTE */
+.boton-animado {
+    transition: all 0.3s ease;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    background-color: #8B4513  !important; /* Marrón artesanal */
+    border-radius: 6px;
+    color: #fff;
+}
+
+/* Al pasar el mouse */
+.boton-animado:hover {
+    background-color: #A0522D !important; /* Marrón oscuro */
+    transform: scale(1.05); /* Agranda suave */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Sombra bonita */
+    color: #fff;
+}

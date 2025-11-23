@@ -1,0 +1,187 @@
+-- DISPARADORES PARA REVERTIR INSERCIONES ERRONEAS POR PARTE DEL USUARIO
+-- DETALLE DE COMRPAS
+
+DELIMITER $$
+
+CREATE TRIGGER `tr_revertir_detalle_compra` AFTER DELETE ON `t_detalle_compra`
+ FOR EACH ROW BEGIN
+    DECLARE cantidad INT;
+    DECLARE precio DECIMAL(6,2);
+    DECLARE total_detalle DECIMAL(10,2);
+
+    -- Convertir valores
+    SET cantidad = CAST(OLD.cantidad_det_compra AS SIGNED);
+    SET precio = OLD.precio_det_compra;
+
+    -- 1. Restar existencia del producto (como si nunca se hubiera comprado)
+    UPDATE t_producto
+    SET existencia_producto = existencia_producto - cantidad
+    WHERE id_producto = OLD.t_producto_id_producto;
+
+    -- 2. Calcular total del detalle eliminado
+    SET total_detalle = cantidad * precio;
+
+    -- 3. Restar ese total del total_compra
+    UPDATE t_compra
+    SET total_compra = total_compra - total_detalle
+    WHERE id_compra = OLD.t_compra_id_compra;
+
+END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE TRIGGER `tr_manejo_total_existencia_producto` AFTER UPDATE ON `t_detalle_compra`
+ FOR EACH ROW BEGIN
+    DECLARE cantidad_old INT;
+    DECLARE cantidad_new INT;
+    DECLARE diferencia_cantidad INT;
+    DECLARE total_old DECIMAL(10,2);
+    DECLARE total_new DECIMAL(10,2);
+    DECLARE ajuste_total DECIMAL(10,2);
+    DECLARE nueva_existencia INT;
+
+    SET cantidad_old = CAST(OLD.cantidad_det_compra AS SIGNED);
+    SET cantidad_new = CAST(NEW.cantidad_det_compra AS SIGNED);
+    SET diferencia_cantidad = cantidad_new - cantidad_old;
+
+    -- 1. Si cambió el producto
+    IF OLD.t_producto_id_producto <> NEW.t_producto_id_producto THEN
+        -- Restar al producto anterior
+        UPDATE t_producto
+        SET existencia_producto = existencia_producto - cantidad_old
+        WHERE id_producto = OLD.t_producto_id_producto;
+
+        -- Sumar al producto nuevo
+        UPDATE t_producto
+        SET existencia_producto = existencia_producto + cantidad_new
+        WHERE id_producto = NEW.t_producto_id_producto;
+    ELSE
+        -- 2. Si solo cambió la cantidad (producto igual)
+        IF cantidad_old <> cantidad_new THEN
+            SET nueva_existencia = (
+                SELECT existencia_producto + diferencia_cantidad
+                FROM t_producto
+                WHERE id_producto = NEW.t_producto_id_producto
+            );
+
+            IF nueva_existencia >= 0 THEN
+                UPDATE t_producto
+                SET existencia_producto = existencia_producto + diferencia_cantidad
+                WHERE id_producto = NEW.t_producto_id_producto;
+            END IF;
+        END IF;
+    END IF;
+
+    -- 3. Si cambió la cantidad o el precio, ajustar total correctamente
+    IF OLD.precio_det_compra <> NEW.precio_det_compra OR cantidad_old <> cantidad_new THEN
+        SET total_old = cantidad_old * OLD.precio_det_compra;
+        SET total_new = cantidad_new * NEW.precio_det_compra;
+        SET ajuste_total = total_new - total_old;
+
+        UPDATE t_compra
+        SET total_compra = total_compra + ajuste_total
+        WHERE id_compra = NEW.t_compra_id_compra;
+    END IF;
+
+END$$
+
+DELIMITER ;
+
+-- DISPARADORES PARA REVERTIR INSERCIONES ERRONEAS EN VENTAS POR PARTE DEL USUARIO
+-- DETALLE DE VENTAS
+
+DELIMITER $$
+
+CREATE TRIGGER `tr_manejo_total_existencia_venta` AFTER UPDATE ON `t_detalle_venta`
+ FOR EACH ROW BEGIN
+    DECLARE cantidad_old INT;
+    DECLARE cantidad_new INT;
+    DECLARE diferencia_cantidad INT;
+    DECLARE descuento_old DECIMAL(6,2);
+    DECLARE descuento_new DECIMAL(6,2);
+    DECLARE total_old DECIMAL(10,2);
+    DECLARE total_new DECIMAL(10,2);
+    DECLARE ajuste_total DECIMAL(10,2);
+    DECLARE nueva_existencia INT;
+
+    -- Conversión segura
+    SET cantidad_old = CAST(OLD.cantidad_det_venta AS SIGNED);
+    SET cantidad_new = CAST(NEW.cantidad_det_venta AS SIGNED);
+    SET diferencia_cantidad = cantidad_new - cantidad_old;
+
+    -- Descuentos como porcentaje
+    SET descuento_old = IFNULL(OLD.descuento_aplicado, 0);
+    SET descuento_new = IFNULL(NEW.descuento_aplicado, 0);
+
+    -- 1. Manejo de existencia
+    IF OLD.t_producto_id_producto <> NEW.t_producto_id_producto THEN
+        UPDATE t_producto
+        SET existencia_producto = existencia_producto + cantidad_old
+        WHERE id_producto = OLD.t_producto_id_producto;
+
+        UPDATE t_producto
+        SET existencia_producto = existencia_producto - cantidad_new
+        WHERE id_producto = NEW.t_producto_id_producto;
+    ELSE
+        IF cantidad_old <> cantidad_new THEN
+            SET nueva_existencia = (
+                SELECT existencia_producto - diferencia_cantidad
+                FROM t_producto
+                WHERE id_producto = NEW.t_producto_id_producto
+            );
+
+            IF nueva_existencia >= 0 THEN
+                UPDATE t_producto
+                SET existencia_producto = existencia_producto - diferencia_cantidad
+                WHERE id_producto = NEW.t_producto_id_producto;
+            END IF;
+        END IF;
+    END IF;
+
+    -- 2. Recalcular total considerando descuento como porcentaje
+    SET total_old = cantidad_old * (OLD.precio_det_venta * (1 - (descuento_old / 100)));
+    SET total_new = cantidad_new * (NEW.precio_det_venta * (1 - (descuento_new / 100)));
+    SET ajuste_total = total_new - total_old;
+
+    IF ajuste_total <> 0 THEN
+        UPDATE t_venta
+        SET total_venta = total_venta + ajuste_total
+        WHERE id_venta = NEW.t_venta_id_venta;
+    END IF;
+
+END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE TRIGGER `tr_revertir_detalle_venta` AFTER DELETE ON `t_detalle_venta`
+ FOR EACH ROW BEGIN
+    DECLARE cantidad INT;
+    DECLARE precio DECIMAL(6,2);
+    DECLARE descuento DECIMAL(6,2);
+    DECLARE total_detalle DECIMAL(10,2);
+
+    -- Convertir valores
+    SET cantidad = CAST(OLD.cantidad_det_venta AS SIGNED);
+    SET precio = OLD.precio_det_venta;
+    SET descuento = IFNULL(OLD.descuento_aplicado, 0);
+
+    -- 1. Devolver existencia al producto
+    UPDATE t_producto
+    SET existencia_producto = existencia_producto + cantidad
+    WHERE id_producto = OLD.t_producto_id_producto;
+
+    -- 2. Calcular total del detalle eliminado considerando el descuento como porcentaje
+    SET total_detalle = cantidad * (precio * (1 - (descuento / 100)));
+
+    -- 3. Restar ese total del total_venta
+    UPDATE t_venta
+    SET total_venta = total_venta - total_detalle
+    WHERE id_venta = OLD.t_venta_id_venta;
+
+END$$
+
+DELIMITER ;

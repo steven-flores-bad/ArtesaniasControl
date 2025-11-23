@@ -1,0 +1,12 @@
+
+CREATE TABLE t_permisos_temporales (
+    id_permiso INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    modulo VARCHAR(50) NOT NULL,
+    id_registro VARCHAR(30) DEFAULT NULL,
+    accion VARCHAR(10) NOT NULL,
+    fecha_solicitud DATETIME DEFAULT NULL,
+    fecha_expiracion DATETIME DEFAULT NULL,
+    estado ENUM('pendiente', 'aceptado', 'rechazado') DEFAULT 'pendiente',
+    FOREIGN KEY (id_usuario) REFERENCES t_usuario(id_usuario)
+);

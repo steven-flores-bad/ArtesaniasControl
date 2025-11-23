@@ -1,0 +1,135 @@
+//////////////////////////////////////////////////////////////Nuevo procedimiento para unificar la insercion de los formularios de compras///////////////////////////////////////////////////////////////
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `InsertarDetallesCompra`(IN `p_fecha` TIMESTAMP, IN `p_total` DECIMAL(5,2), IN `p_proveedor_id` INT, IN `p_empleado_id` CHAR(4), IN `p_detalles` JSON)
+BEGIN
+    DECLARE producto_id CHAR(5);
+    DECLARE cantidad INT;
+    DECLARE precio DECIMAL(5,2);
+    DECLARE i INT DEFAULT 0;
+    DECLARE total INT;
+    DECLARE nuevo_id_compra INT;
+    DECLARE mensaje_error VARCHAR(255);
+
+    
+    INSERT INTO t_compra (
+        fecha_compra,
+        total_compra,
+        t_proveedor_id_proveedor,
+        t_empleado_id_empleado
+    ) VALUES (
+        p_fecha,
+        p_total,
+        p_proveedor_id,
+        p_empleado_id
+    );
+
+    
+    SET nuevo_id_compra = LAST_INSERT_ID();
+
+    
+    SET total = JSON_LENGTH(p_detalles);
+
+    
+    WHILE i < total DO
+        SET producto_id = JSON_UNQUOTE(JSON_EXTRACT(p_detalles, CONCAT('$[', i, '].t_producto_id_producto')));
+        SET cantidad = CAST(JSON_EXTRACT(p_detalles, CONCAT('$[', i, '].cantidad_det_compra')) AS UNSIGNED);
+        SET precio = CAST(JSON_EXTRACT(p_detalles, CONCAT('$[', i, '].precio_det_compra')) AS DECIMAL(5,2));
+
+        
+        IF NOT EXISTS (SELECT 1 FROM t_producto WHERE id_producto = producto_id) THEN
+            SET mensaje_error = CONCAT('El producto con ID ', producto_id, ' no existe.');
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = mensaje_error;
+        END IF;
+
+        
+        INSERT INTO t_detalle_compra (
+            cantidad_det_compra,
+            precio_det_compra,
+            t_producto_id_producto,
+            t_compra_id_compra
+        ) VALUES (
+            cantidad,
+            precio,
+            producto_id,
+            nuevo_id_compra
+        );
+
+        SET i = i + 1;
+    END WHILE;
+END$$
+DELIMITER ;
+
+/////////////////////////////////////////////////////Procedimiento para unificar la insercion del formulario de ventas y detalle de ventas////////////////////////////////////////////////////////////
+
+DELIMITER $$
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `InsertarDetallesVenta`(
+    IN `p_fecha` DATETIME,
+    IN `p_total` DECIMAL(5,2),
+    IN `p_cliente_id` INT,
+    IN `p_empleado_id` CHAR(4),
+    IN `p_detalles` JSON
+)
+BEGIN
+    DECLARE producto_id CHAR(5);
+    DECLARE cantidad INT;
+    DECLARE precio DECIMAL(6,2);
+    DECLARE descuento DECIMAL(6,2);
+    DECLARE i INT DEFAULT 0;
+    DECLARE total INT;
+    DECLARE nuevo_id_venta INT;
+    DECLARE mensaje_error VARCHAR(255);
+
+    -- Insertar la venta general
+    INSERT INTO t_venta (
+        fecha_venta,
+        total_venta,
+        t_cliente_id_cliente,
+        t_empleado_id_empleado
+    ) VALUES (
+        p_fecha,
+        p_total,
+        p_cliente_id,
+        p_empleado_id
+    );
+
+    -- Obtener ID de la nueva venta
+    SET nuevo_id_venta = LAST_INSERT_ID();
+
+    -- Número de detalles
+    SET total = JSON_LENGTH(p_detalles);
+
+    -- Recorrer y registrar cada detalle
+    WHILE i < total DO
+        SET producto_id = JSON_UNQUOTE(JSON_EXTRACT(p_detalles, CONCAT('$[', i, '].t_producto_id_producto')));
+        SET cantidad = CAST(JSON_EXTRACT(p_detalles, CONCAT('$[', i, '].cantidad_det_venta')) AS UNSIGNED);
+        SET precio = CAST(JSON_EXTRACT(p_detalles, CONCAT('$[', i, '].precio_det_venta')) AS DECIMAL(6,2));
+        SET descuento = CAST(JSON_EXTRACT(p_detalles, CONCAT('$[', i, '].descuento_aplicado')) AS DECIMAL(6,2));
+
+        -- Validar existencia del producto
+        IF NOT EXISTS (SELECT 1 FROM t_producto WHERE id_producto = producto_id) THEN
+            SET mensaje_error = CONCAT('El producto con ID ', producto_id, ' no existe.');
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = mensaje_error;
+        END IF;
+
+        -- Insertar detalle
+        INSERT INTO t_detalle_venta (
+            cantidad_det_venta,
+            precio_det_venta,
+            descuento_aplicado,
+            t_producto_id_producto,
+            t_venta_id_venta
+        ) VALUES (
+            cantidad,
+            precio,
+            descuento,
+            producto_id,
+            nuevo_id_venta
+        );
+
+        SET i = i + 1;
+    END WHILE;
+END$$
+
+DELIMITER ;

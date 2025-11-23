@@ -1,0 +1,694 @@
+DELIMITER $$
+CREATE TRIGGER `tr_log_insert_cliente` AFTER INSERT ON `t_cliente`
+ FOR EACH ROW BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_cliente',
+    NEW.id_cliente,
+    'Inserto',
+    JSON_OBJECT(
+      'ID de cliente', NEW.id_cliente,
+      'DUI de cliente', NEW.dui_cliente,
+      'Nombre de cliente', NEW.nombre_cliente,
+      'Telefono de cliente', NEW.telefono_cliente
+    ),
+    @usuario
+  );
+END$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `tr_log_update_cliente` BEFORE UPDATE ON `t_cliente`
+ FOR EACH ROW BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_cliente',
+    OLD.id_cliente,
+    'Actualizo',
+    JSON_OBJECT(
+      'ID de cliente', OLD.id_cliente,
+      'DUI de cliente', OLD.dui_cliente,
+      'Nombre de cliente', OLD.nombre_cliente,
+      'Telefono de cliente',OLD.telefono_cliente
+    ),
+    JSON_OBJECT(
+      'ID de cliente', NEW.id_cliente,
+      'DUI de cliente', NEW.dui_cliente,
+      'Nombre de cliente', NEW.nombre_cliente,
+      'Telefono de cliente',NEW.telefono_cliente
+    ),
+    @usuario
+  );
+END$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `tr_log_delete_cliente` BEFORE DELETE ON `t_cliente`
+ FOR EACH ROW BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    usuario
+  ) VALUES (
+    't_cliente',
+    OLD.id_cliente,
+    'Elimino',
+    JSON_OBJECT(
+      'ID de cliente', OLD.id_cliente,
+      'DUI de cliente', OLD.dui_cliente,
+      'Nombre de cliente', OLD.nombre_cliente,
+      'Telefono de cliente',OLD.telefono_cliente
+    ),
+    @usuario
+  );
+END$$
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_insert_t_proveedor
+AFTER INSERT ON t_proveedor
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_proveedor',
+    NEW.id_proveedor,
+    'Inserto',
+    JSON_OBJECT(
+      'ID de proveedor', NEW.id_proveedor,
+      'Identificador único', NEW.identificador_unico,
+      'Nombre de proveedor', NEW.nombre_proveedor,
+      'Dirección de proveedor', NEW.direccion_proveedor,
+      'Teléfono de proveedor', NEW.telefono_proveedor
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_update_t_proveedor
+BEFORE UPDATE ON t_proveedor
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_proveedor',
+    OLD.id_proveedor,
+    'Actualizo',
+    JSON_OBJECT(
+      'ID de proveedor', OLD.id_proveedor,
+      'Identificador único', OLD.identificador_unico,
+      'Nombre de proveedor', OLD.nombre_proveedor,
+      'Dirección de proveedor', OLD.direccion_proveedor,
+      'Teléfono de proveedor', OLD.telefono_proveedor
+    ),
+    JSON_OBJECT(
+      'ID de proveedor', NEW.id_proveedor,
+      'Identificador único', NEW.identificador_unico,
+      'Nombre de proveedor', NEW.nombre_proveedor,
+      'Dirección de proveedor', NEW.direccion_proveedor,
+      'Teléfono de proveedor', NEW.telefono_proveedor
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_delete_t_proveedor
+BEFORE DELETE ON t_proveedor
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    usuario
+  ) VALUES (
+    't_proveedor',
+    OLD.id_proveedor,
+    'Elimino',
+    JSON_OBJECT(
+      'ID de proveedor', OLD.id_proveedor,
+      'Identificador único', OLD.identificador_unico,
+      'Nombre de proveedor', OLD.nombre_proveedor,
+      'Dirección de proveedor', OLD.direccion_proveedor,
+      'Teléfono de proveedor', OLD.telefono_proveedor
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_insert_t_tipolinproducto
+AFTER INSERT ON t_tipolinproducto
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_tipolinproducto',
+    NEW.cod_tipolinproducto,
+    'Inserto',
+    JSON_OBJECT(
+      'Código de línea', NEW.cod_tipolinproducto,
+      'Nombre de línea', NEW.nombre_linproducto,
+      'Descripción de línea', NEW.descripcion_linproducto
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_update_t_tipolinproducto
+BEFORE UPDATE ON t_tipolinproducto
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_tipolinproducto',
+    OLD.cod_tipolinproducto,
+    'Actualizo',
+    JSON_OBJECT(
+      'Código de línea', OLD.cod_tipolinproducto,
+      'Nombre de línea', OLD.nombre_linproducto,
+      'Descripción de línea', OLD.descripcion_linproducto
+    ),
+    JSON_OBJECT(
+      'Código de línea', NEW.cod_tipolinproducto,
+      'Nombre de línea', NEW.nombre_linproducto,
+      'Descripción de línea', NEW.descripcion_linproducto
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_delete_t_tipolinproducto
+BEFORE DELETE ON t_tipolinproducto
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    usuario
+  ) VALUES (
+    't_tipolinproducto',
+    OLD.cod_tipolinproducto,
+    'Elimino',
+    JSON_OBJECT(
+      'Código de línea', OLD.cod_tipolinproducto,
+      'Nombre de línea', OLD.nombre_linproducto,
+      'Descripción de línea', OLD.descripcion_linproducto
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_insert_t_producto
+AFTER INSERT ON t_producto
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_producto',
+    NEW.id_producto,
+    'Inserto',
+    JSON_OBJECT(
+      'ID de producto', NEW.id_producto,
+      'Nombre del producto', NEW.nombre_producto,
+      'Material', NEW.material_producto,
+      'Proceso de fabricación', NEW.proceso_de_fabricacion,
+      'Existencia', NEW.existencia_producto,
+      'ID línea', NEW.t_tipolinproducto_cod_tipolinproducto,
+      'ID proveedor', NEW.t_proveedor_id_proveedor
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_update_t_producto
+BEFORE UPDATE ON t_producto
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_producto',
+    OLD.id_producto,
+    'Actualizo',
+    JSON_OBJECT(
+      'ID de producto', OLD.id_producto,
+      'Nombre del producto', OLD.nombre_producto,
+      'Material', OLD.material_producto,
+      'Proceso de fabricación', OLD.proceso_de_fabricacion,
+      'Existencia', OLD.existencia_producto,
+      'ID línea', OLD.t_tipolinproducto_cod_tipolinproducto,
+      'ID proveedor', OLD.t_proveedor_id_proveedor
+    ),
+    JSON_OBJECT(
+      'ID de producto', NEW.id_producto,
+      'Nombre del producto', NEW.nombre_producto,
+      'Material', NEW.material_producto,
+      'Proceso de fabricación', NEW.proceso_de_fabricacion,
+      'Existencia', NEW.existencia_producto,
+      'ID línea', NEW.t_tipolinproducto_cod_tipolinproducto,
+      'ID proveedor', NEW.t_proveedor_id_proveedor
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_delete_t_producto
+BEFORE DELETE ON t_producto
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    usuario
+  ) VALUES (
+    't_producto',
+    OLD.id_producto,
+    'Elimino',
+    JSON_OBJECT(
+      'ID de producto', OLD.id_producto,
+      'Nombre del producto', OLD.nombre_producto,
+      'Material', OLD.material_producto,
+      'Proceso de fabricación', OLD.proceso_de_fabricacion,
+      'Existencia', OLD.existencia_producto,
+      'ID línea', OLD.t_tipolinproducto_cod_tipolinproducto,
+      'ID proveedor', OLD.t_proveedor_id_proveedor
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_update_t_compra
+BEFORE UPDATE ON t_compra
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_compra',
+    OLD.id_compra,
+    'Actualizo',
+    JSON_OBJECT(
+      'ID de compra', OLD.id_compra,
+      'Fecha de compra', OLD.fecha_compra,
+      'Total de compra', OLD.total_compra,
+      'ID proveedor', OLD.t_proveedor_id_proveedor,
+      'ID empleado', OLD.t_empleado_id_empleado
+    ),
+    JSON_OBJECT(
+      'ID de compra', NEW.id_compra,
+      'Fecha de compra', NEW.fecha_compra,
+      'Total de compra', NEW.total_compra,
+      'ID proveedor', NEW.t_proveedor_id_proveedor,
+      'ID empleado', NEW.t_empleado_id_empleado
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_delete_t_compra
+BEFORE DELETE ON t_compra
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    usuario
+  ) VALUES (
+    't_compra',
+    OLD.id_compra,
+    'Elimino',
+    JSON_OBJECT(
+      'ID de compra', OLD.id_compra,
+      'Fecha de compra', OLD.fecha_compra,
+      'Total de compra', OLD.total_compra,
+      'ID proveedor', OLD.t_proveedor_id_proveedor,
+      'ID empleado', OLD.t_empleado_id_empleado
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_insert_t_detalle_compra
+AFTER INSERT ON t_detalle_compra
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_detalle_compra',
+    NEW.cod_det_compra,
+    'Inserto',
+    JSON_OBJECT(
+      'Código detalle compra', NEW.cod_det_compra,
+      'Cantidad', NEW.cantidad_det_compra,
+      'Precio', NEW.precio_det_compra,
+      'ID producto', NEW.t_producto_id_producto,
+      'ID compra', NEW.t_compra_id_compra
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_update_t_detalle_compra
+BEFORE UPDATE ON t_detalle_compra
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_detalle_compra',
+    OLD.cod_det_compra,
+    'Actualizo',
+    JSON_OBJECT(
+      'Código detalle compra', OLD.cod_det_compra,
+      'Cantidad', OLD.cantidad_det_compra,
+      'Precio', OLD.precio_det_compra,
+      'ID producto', OLD.t_producto_id_producto,
+      'ID compra', OLD.t_compra_id_compra
+    ),
+    JSON_OBJECT(
+      'Código detalle compra', NEW.cod_det_compra,
+      'Cantidad', NEW.cantidad_det_compra,
+      'Precio', NEW.precio_det_compra,
+      'ID producto', NEW.t_producto_id_producto,
+      'ID compra', NEW.t_compra_id_compra
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_delete_t_detalle_compra
+BEFORE DELETE ON t_detalle_compra
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    usuario
+  ) VALUES (
+    't_detalle_compra',
+    OLD.cod_det_compra,
+    'Elimino',
+    JSON_OBJECT(
+      'Código detalle compra', OLD.cod_det_compra,
+      'Cantidad', OLD.cantidad_det_compra,
+      'Precio', OLD.precio_det_compra,
+      'ID producto', OLD.t_producto_id_producto,
+      'ID compra', OLD.t_compra_id_compra
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_update_t_venta
+BEFORE UPDATE ON t_venta
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_venta',
+    OLD.id_venta,
+    'Actualizo',
+    JSON_OBJECT(
+      'ID de venta', OLD.id_venta,
+      'Fecha de venta', OLD.fecha_venta,
+      'Total de venta', OLD.total_venta,
+      'ID cliente', OLD.t_cliente_id_cliente,
+      'ID empleado', OLD.t_empleado_id_empleado
+    ),
+    JSON_OBJECT(
+      'ID de venta', NEW.id_venta,
+      'Fecha de venta', NEW.fecha_venta,
+      'Total de venta', NEW.total_venta,
+      'ID cliente', NEW.t_cliente_id_cliente,
+      'ID empleado', NEW.t_empleado_id_empleado
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE TRIGGER tr_log_delete_t_venta
+BEFORE DELETE ON t_venta
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    usuario
+  ) VALUES (
+    't_venta',
+    OLD.id_venta,
+    'Elimino',
+    JSON_OBJECT(
+      'ID de venta', OLD.id_venta,
+      'Fecha de venta', OLD.fecha_venta,
+      'Total de venta', OLD.total_venta,
+      'ID cliente', OLD.t_cliente_id_cliente,
+      'ID empleado', OLD.t_empleado_id_empleado
+    ),
+    @usuario
+  );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+CREATE TRIGGER `tr_log_insert_detalle_venta`
+AFTER INSERT ON `t_detalle_venta`
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_detalle_venta',
+    NEW.cod_det_venta,
+    'Inserto',
+    JSON_OBJECT(
+      'Código', NEW.cod_det_venta,
+      'Cantidad', NEW.cantidad_det_venta,
+      'Precio', NEW.precio_det_venta,
+      'Descuento aplicado', NEW.descuento_aplicado,
+      'ID producto', NEW.t_producto_id_producto,
+      'ID venta', NEW.t_venta_id_venta
+    ),
+    @usuario
+  );
+END$$
+DELIMITER ;
+
+
+DELIMITER $$
+CREATE TRIGGER `tr_log_update_detalle_venta`
+BEFORE UPDATE ON `t_detalle_venta`
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    datos_nuevos,
+    usuario
+  ) VALUES (
+    't_detalle_venta',
+    OLD.cod_det_venta,
+    'Actualizo',
+    JSON_OBJECT(
+      'Código', OLD.cod_det_venta,
+      'Cantidad', OLD.cantidad_det_venta,
+      'Precio', OLD.precio_det_venta,
+      'Descuento aplicado', OLD.descuento_aplicado,
+      'ID producto', OLD.t_producto_id_producto,
+      'ID venta', OLD.t_venta_id_venta
+    ),
+    JSON_OBJECT(
+      'Código', NEW.cod_det_venta,
+      'Cantidad', NEW.cantidad_det_venta,
+      'Precio', NEW.precio_det_venta,
+      'Descuento aplicado', NEW.descuento_aplicado,
+      'ID producto', NEW.t_producto_id_producto,
+      'ID venta', NEW.t_venta_id_venta
+    ),
+    @usuario
+  );
+END$$
+DELIMITER ;
+
+
+DELIMITER $$
+CREATE TRIGGER `tr_log_delete_detalle_venta`
+BEFORE DELETE ON `t_detalle_venta`
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_operaciones (
+    tabla_afectada,
+    id_registro_afectado,
+    tipo_operacion,
+    datos_anteriores,
+    usuario
+  ) VALUES (
+    't_detalle_venta',
+    OLD.cod_det_venta,
+    'Elimino',
+    JSON_OBJECT(
+      'Código', OLD.cod_det_venta,
+      'Cantidad', OLD.cantidad_det_venta,
+      'Precio', OLD.precio_det_venta,
+      'Descuento aplicado', OLD.descuento_aplicado,
+      'ID producto', OLD.t_producto_id_producto,
+      'ID venta', OLD.t_venta_id_venta
+    ),
+    @usuario
+  );
+END$$
+DELIMITER ;

@@ -1,0 +1,9 @@
+comandos
+
+///////REPORTES////
+sudo chown -R www-data:www-data /var/www/html/Artesania/vendor/mpdf/mpdf/tmp/
+
+///////FOTO//////
+sudo chown -R www-data:www-data /var/www/html/Artesania/uploads/productos/
+sudo chown -R www-data:www-data /var/www/html/Artesania/uploads
+sudo chmod -R 755 /var/www/html/Artesania/uploads

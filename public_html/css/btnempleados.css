@@ -1,0 +1,18 @@
+#btnCancelar {
+    background-color: #dd1313ed ;
+    color: white ;
+}
+
+
+#btnCancelar:hover {
+    background-color: darkred ;
+}
+#btnGuardarEmpleado{
+    background-color: #003366 ;
+    color: white ;
+
+}
+#btnGuardarEmpleado:hover{
+    background-color: #1c63af ;
+
+}

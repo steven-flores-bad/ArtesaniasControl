@@ -1,0 +1,196 @@
+.graficos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* Espaciado entre gráficos */
+    width: 100%;
+}
+
+.grafico-container {
+    width: 100%; /* Aprovecha todo el ancho */
+    max-width: 1600px; /* ¡Más espacio para que quepan lado a lado! */
+    min-height: 500px; 
+    display: flex; /* Importante */
+    justify-content: space-between; /* Para separar */
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap; /* Para pantallas pequeñas */
+}
+
+canvas {
+    width: 100% !important; /* Asegura que los gráficos ocupen todo el contenedor */
+    height: auto !important;
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif; /* Cambia la fuente */
+    font-size: 35px; /* Ajusta el tamaño */
+    font-weight: bold; /* Hace el texto más grueso */
+    color: #1c1c1c; /* Color de texto */
+    text-align: center; /* Centra el texto */
+    margin-bottom: 20px; /* Espaciado inferior */
+}
+
+/* Si quieres cambiar el estilo de los <h3> en los gráficos */
+.grafico-container h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: #000000;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Grafica de pastel */
+.grafico-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /*Permite que se acomode en pantallas pequeñas*/
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    
+    
+}
+/* Contenedor independiente para Resumen de Ventas */
+.grafico {
+    flex: 2;
+    min-width: 400px;
+}
+
+.resumen-ventas-container {
+    flex: 1;
+    min-width: 250px;
+    max-width: 300px;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(173, 56, 56, 0.1);
+    text-align: left;
+}
+
+
+.resumen-ventas {
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #413f3f;
+    text-align: left;
+    max-width: 250px;
+}    
+
+ .resumen-ventas ul {
+    list-style: none;
+    padding: 0;
+}
+
+.resumen-ventas li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.resumen-ventas span {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: 0%;
+    margin-right: 10px;
+}
+
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 768px) {
+    .contenedor-flex {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .grafico-container, .resumen-ventas-container {
+        width: 90%;
+        max-width: 500px;
+    }
+}
+
+/* Estilo para los cuadros de color en la lista del resumen de ventas */
+.color-box {
+    display: inline-block;
+    width: 20px;
+    height: 10px;
+    border-radius: 3%;
+    margin-right: 10px;
+}
+
+
+.resumen-ventas-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.resumen-ventas-lista li {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #413f3f;
+}
+
+.resumen-ventas-lista .color-box {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: 3%;
+    margin-right: 10px;
+}
+
+.detalle-inventario {
+    padding: 15px;
+    margin-left: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    width: 250px;
+    height: auto;
+}
+
+.detalle-inventario h4 {
+    margin-bottom: 10px;
+    color: #b04121;
+}
+
+.inventario-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.inventario-lista li {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.grafico-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.grafico-scroll canvas {
+    min-width: 900px; /* Aumenta si tienes más de 10-12 categorías */
+}
+.grafico-scroll canvas {
+    min-width: calc(50px * 12); /* 12 categorías x 60px cada una */
+}
+
+
+.grafico-container {
+    margin-bottom: 30px; /* Espacio entre cada gráfica */
+}

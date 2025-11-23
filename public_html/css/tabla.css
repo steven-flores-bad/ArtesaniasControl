@@ -1,0 +1,32 @@
+/*///////TABLAS//////////////////////////////////////////////////////////////////////*/
+
+/* Estilo del encabezado de la tabla */
+#contentTable thead th {
+    background-color: #6c3322; /* Azul oscuro */
+    /* background-color: #003366; Azul oscuro */
+    color: white;
+    white-space: normal; /* Permite el salto de línea */
+    word-wrap: break-word; /* Corta las palabras largas si es necesario */
+    text-align: center; /* Centra el texto */
+    font-size: 17px; /* Tamaño de la fuente */
+}
+
+/* Estilo general de las filas */
+#contentTable tbody tr {
+    background-color: #ffffff; /* Fondo blanco */
+}
+
+/* Limitar el ancho de las columnas */
+#contentTable th, #contentTable td {
+    
+    font-size: 17px;
+    
+    vertical-align: middle;
+    text-align: center;
+}
+
+/* Ajustar el contenido del cuerpo de la tabla */
+#contentTable tbody td {
+    white-space: nowrap; /* Mantiene las celdas en una línea */ 
+}
+

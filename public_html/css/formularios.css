@@ -1,0 +1,166 @@
+#form-container {
+    /* background-color: #f7f7f7; Fondo claro */
+    display: flex;
+    justify-content: center; /* Centrar horizontalmente */
+    align-items: center; /* Centrar verticalmente */
+    min-height: 67vh; /* Altura mínima igual al 100% del viewport */
+    margin: 0;
+    padding: 0;
+    margin-bottom: 30px;
+    margin-bottom: 30px;
+
+}
+
+.form {
+    width: 50%;
+    max-width: 800px; /* Ancho máximo del formulario */
+    background-color: #fff; /* Fondo blanco */
+    padding: 20px; /* Espaciado interno */
+    border-radius: 10px; /* Bordes redondeados */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra */
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center; /* Centrar texto */
+    margin-bottom: 20px;
+    /* color: #333; */
+}
+
+.mb-3 {
+    margin-bottom: 15px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #000000;
+}
+
+.form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+#btnCancelar {
+    background-color: #dd1313ed ;
+    color: white ;
+}
+
+
+#btnCancelar:hover {
+    background-color: darkred ;
+}
+
+/* Efecto hover (cursor encima) */
+#btnCancelar:hover {
+    background-color: darkred; /* Azul más intenso */
+    border-color: #000000;
+    transform: scale(1.05); /* Aumenta ligeramente el tamaño */
+    box-shadow: 0 8px 15px rgba(255, 253, 253, 0.2); /* Agrega sombra */
+}
+
+/* Efecto al hacer clic */
+#btnCancelar:active {
+    transform: scale(0.95); /* Reduce ligeramente el tamaño */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Reduce la sombra */
+}
+
+/* GUARDAR */
+#btnGuardar{
+    background-color: #003366 ;
+    color: white ;
+
+}
+#btnGuardar:hover{
+    background-color: #1c63af ;
+
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+
+/* Efecto hover (cursor encima) */
+#btnGuardar:hover {
+    background-color: #1c63af; /* Azul más intenso */
+    border-color: #002855;
+    transform: scale(1.05); /* Aumenta ligeramente el tamaño */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Agrega sombra */
+}
+
+/* Efecto al hacer clic */
+#btnGuardar:active {
+    transform: scale(0.95); /* Reduce ligeramente el tamaño */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Reduce la sombra */
+}
+
+/* Cambiar color en estado normal */
+.btn-secondary {
+    background-color: #007bff; /* Color secundario (puedes ajustarlo) */
+    color: #ffffff;
+    border-color: #000000;
+}
+
+/* Cambiar color en el hover */
+.btn-hover-primary:hover {
+    background-color: #1d00f7; /* Nuevo color principal */
+    color: #ffffff; /* Asegura que el texto sea legible */
+    border-color: #010101;
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 768px) {
+    #form-container {
+        flex-direction: column; /* Asegurar que el contenido se apile verticalmente */
+        padding: 10px; /* Reducir el espaciado */
+    }
+
+    .form {
+        width: 90%; /* Aumentar el ancho relativo */
+        padding: 15px; /* Reducir el espaciado interno */
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Reducir la sombra */
+    }
+
+    h2 {
+        font-size: 20px; /* Reducir el tamaño de la fuente */
+        margin-bottom: 15px;
+    }
+
+    .btn {
+        font-size: 14px; /* Ajustar el tamaño de las fuentes */
+        padding: 8px 16px;
+    }
+}
+
+/* Ajustes para pantallas muy pequeñas */
+@media (max-width: 576px) {
+    .form {
+        width: 100%; /* Ocupa todo el ancho del contenedor */
+        padding: 10px;
+    }
+
+    .form-label {
+        font-size: 14px; /* Reducir el tamaño del texto */
+    }
+
+    .form-control {
+        font-size: 14px; /* Ajustar tamaño del texto en campos */
+    }
+
+    .btn {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+
+

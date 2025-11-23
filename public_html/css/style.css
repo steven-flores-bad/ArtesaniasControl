@@ -1,0 +1,499 @@
+/* Estilos globales */
+body {
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold; /* Hace que todo el texto sea negrita */
+    background: url('../images/artesanal.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #000000;
+    position: relative; /* Necesario para que el overlay se ubique sobre el body */
+    overflow-x: hidden; /* Evitar scroll lateral raro */
+    
+}
+
+/* Fondo transparente encima */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.752); /* Negro con 50% de transparencia */
+    z-index: 0; /* Detrás de todo el contenido */
+}
+/* Para que todo el contenido esté encima del overlay */
+body > * {
+    position: relative;
+    
+}
+
+/* Encabezado */
+#encabezado {
+    background-color: transparent;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Menú de navegación */
+
+
+#menu a.active, .dropdown-content a.active {
+    background-color: white;
+    color: #983507;
+    border-radius: 5px;
+}
+
+/* Estilo del submenú "Gestión" */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #983507;
+    min-width: 150px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 5px;
+}
+.dropdown-content a {
+    color: white;
+    padding: 8px 10px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+    color: #003366;
+    border-radius: 5px;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+#menu a {
+    color: white;
+    padding: 6px 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Espaciado entre el ícono y el texto */
+}
+
+
+#menu a:hover {
+    background-color: #f1f1f1; /* Cambia el color de fondo cuando pasas el cursor */
+    color: #983507; /* Asegura que el texto sea blanco al pasar el cursor */
+    border-radius: 5px; /* Redondea las esquinas para un efecto visual */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Efecto de transición suave */
+}
+
+
+
+/* Estilo del botón de cerrar sesión */
+.btn-logout {
+    background-color: #5f311c;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 8px;
+    margin-left: 0px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-logout:hover {
+    
+    transform: scale(1.05);
+}
+
+/* Contenedor del menú */
+.menu-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Contenido principal */
+#contenido {
+    margin-top: 20px;
+}
+
+/* Pie de página */
+#pie {
+    width: 100%;
+    background-color: #983507; /* Mismo color que el menú */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: auto; /* Empuja el pie de página al final */
+    font-size: 20px; /* Ajusta el tamaño de la fuente */
+    font-family: 'Anton', sans-serif; /* Cambia la fuente a algo más elegante */
+    font-weight: 500; /* Hace la fuente ligeramente más gruesa */
+    letter-spacing: 0.5px; /* Espaciado entre letras */
+}
+#pie .text-start, 
+#pie .text-end {
+    font-size: 16px; /* Aumenta el tamaño para textos específicos */
+    font-weight: bold; /* Resalta los textos */
+}
+
+
+
+/* Contenedor del encabezado */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #f8f9fa;
+}
+
+
+/* Separación de enlaces en el menú */
+#menu a + a {
+    border-left: 1px solid white;
+    padding-left: 3px;
+}
+
+/* Estilo de tarjetas en la sección de estadísticas */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap; /* Para que las tarjetas se ajusten en móviles */
+    margin: 20px 0;
+}
+
+.stat-card {
+    background-color: #fff; /* Fondo blanco para mejor contraste */
+    padding: 20px;
+    border-radius: 8px;
+    width: calc(33.33% - 20px); /* Ajuste para asegurar espacio entre tarjetas */
+    margin: 10px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center; /* Centramos el contenido */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Alinea verticalmente */
+    align-items: center; /* Alinea horizontalmente */
+}
+
+.stat-card h3 {
+    color: #983507;
+    font-size: 24px; /* Ajustamos el tamaño */
+    font-weight: bold;
+}
+
+.stat-card p {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0;
+}
+
+/* Estilos de botones de acción en las tarjetas */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.actions button {
+    background-color: #5f311c;
+    color: white;
+    border: none;
+    padding: 12px 25px; /* Ajuste del padding para mayor tamaño */
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 18px; /* Aumenta el tamaño de la fuente */
+    font-weight: 600; /* Hace que el texto sea más grueso */
+    transition: background-color 0.3s, transform 0.3s; /* Transición suave */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra para hacerlos más llamativos */
+}
+
+.actions button:hover {
+    background-color: #983507; /* Cambia el color de fondo al pasar el mouse */
+    transform: translateY(-2px); /* Efecto de elevación al pasar el mouse */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* Incrementa la sombra para destacar */
+
+}
+
+.username {
+    color: #ffffff; /* Cambia este color al que prefieras */
+    font-weight: bold; /* Puedes ajustar el peso de la fuente si lo deseas */
+    margin-left: 0px; /* Para separarlo un poco del avatar */
+}
+
+/* Imagen de fondo */
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 600px; /* Ajusta la altura según lo que necesites */
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Para que la imagen se ajuste sin distorsionarse */
+    display: block;
+}
+
+#contenido {
+    position: relative;
+    margin-top: 20px;
+}
+
+/* Ajustes para las tarjetas para que se vean sobre la imagen */
+.stats {
+    position: absolute;
+    top: 50%; /* Ajusta la posición vertical de las tarjetas */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap; /* Para que las tarjetas se ajusten en móviles */
+    width: 100%;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.088); /* Fondo semi-transparente para mayor legibilidad */
+    border-radius: 8px;
+}
+
+.welcome-message {
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.8); /* Fondo semi-transparente */
+    border-radius: 10px; /* Esquinas redondeadas */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Sombra suave */
+    max-width: 600px; /* Ancho máximo para centrar */
+    margin: 0 auto 20px; /* Centrado horizontal */
+}
+
+/* Animación de oleada para el emoji */
+@keyframes wave {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(20deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Estilo para el encabezado de "ARTESANÍA ADELITA" */
+.header-title h1{
+   
+    text-align: center;
+    padding: 0px;
+    position: relative;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    /* text-align: center; */
+    position: relative;
+  
+}
+
+
+
+/* Ajuste del espacio para el contenido debajo del menú */
+body {
+    padding-top: 130px; /* Espacio total para encabezado y menú */
+}
+
+body {
+    padding-top: 70px; /* Agrega un padding en la parte superior para que el contenido no se superponga con el menú */
+}
+
+
+/* Estilos para el menú en pantallas grandes */
+#menu {
+    background-color: #983507;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    transition: background-color 0.3s ease;
+}
+
+/* Clase para el elemento activo del menú */
+.menu-item.active {
+    background-color: #ffffff; /* Fondo blanco (ajusta según tu diseño) */
+    color: #983507; /* Texto cafe oscuro */
+    font-weight: bold; /* Negrita para resaltar */
+    border-radius: 5px; /* Bordes redondeados */
+    padding: 5px 10px; /* Espaciado interno */
+}
+
+/* ANIMACION DEL MENU */
+#menu a:hover {
+    transform: scale(1.1); /* Hace que el link crezca un 10% */
+    
+}
+
+/* Si quieres que los iconos también animen */
+#menu a i {
+    transition: transform 0.3s ease;
+}
+
+#menu a:hover i {
+    transform: rotate(5deg); /* Gira ligeramente el icono */
+}
+
+/* Ajuste del contenedor del menú para distribuir espacio */
+.menu-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 15px; /* Espaciado lateral para evitar que toque los bordes */
+}
+
+.menu-toggle {
+    display: none; /* Ocultar el botón hamburguesa por defecto */
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.menu-items {
+    display: flex;
+    flex-wrap: nowrap; /* Evita que los elementos se muevan a una nueva línea */
+    gap: 20px;
+}
+
+/* Estilos para pantallas pequeñas */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block; /* Mostrar el botón hamburguesa */
+    }
+
+    .menu-items {
+        display: none; /* Ocultar el menú por defecto */
+        flex-direction: column;
+        background-color: #983507;
+        position: absolute;
+        top: 50px; /* Espacio para que aparezca debajo del botón */
+        left: 0;
+        width: 100%;
+        padding: 10px 0;
+        z-index: 999; /* Asegura que el menú esté encima del contenido */
+    }
+
+    .menu-items a {
+        padding: 10px 20px;
+        border-bottom: 1px solid white;
+        width: 100%;
+        text-align: center;
+    }
+
+    .menu-items.show {
+        display: flex; /* Mostrar el menú cuando se haga clic en el botón */
+    }
+}
+
+
+
+.resumen-administrativo h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    color: #5f311c; /* cafe del sistema Bootstrap */
+    margin-bottom: 20px;
+    font-weight: bold;
+    position: relative;
+}
+
+.resumen-administrativo h2::before {
+    content: "";
+    width: 50px;
+    height: 5px;
+    background-color: #983507;
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 10px;
+}
+
+/* Contenedor del Resumen Administrativo */
+.resumen-administrativo {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Contenedor del Tablero de Control */
+
+
+/* Organización de las gráficas */
+.graficos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.graficos canvas {
+    max-width: 600px;
+    margin: auto;
+}
+
+/* REPORTE DE GRAFICAS */
+
+.resumen-pdf {
+    display: none;
+}
+
+.oculto-en-pantalla {
+    visibility: hidden;
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+}
+
+/* TABLA DE GRAFICA  */
+.tabla-resumen {
+    display: none;
+    font-size: 14px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.tabla-resumen table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabla-resumen th, .tabla-resumen td {
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+    text-align: left;
+}
+
+.tabla-resumen th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.tabla-resumen .color-box {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    border-radius: 4px;
+    border: 1px solid #999;
+}
+

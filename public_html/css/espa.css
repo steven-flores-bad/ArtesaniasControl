@@ -1,0 +1,49 @@
+
+    /* Personalizar el texto de información */
+    .dataTables_info {
+        color: #4CAF50; /* Cambiar color a verde */
+        font-weight: bold; /* Hacer el texto negrita */
+        font-family: 'Arial', sans-serif; /* Cambiar la fuente */
+    }
+
+    /* Personalizar el texto del buscador */
+    .dataTables_filter label {
+        color: #333; /* Cambiar color a gris oscuro */
+        font-size: 14px; /* Cambiar tamaño de fuente */
+        font-family: 'Verdana', sans-serif; /* Cambiar la fuente */
+    }
+
+    /* Personalizar el campo de entrada del buscador */
+    .dataTables_filter input {
+        border: 1px solid #ccc; /* Borde gris claro */
+        border-radius: 4px; /* Bordes redondeados */
+        padding: 5px; /* Espaciado interno */
+        font-size: 14px; /* Tamaño de la letra */
+        font-family: 'Verdana', sans-serif; /* Fuente personalizada */
+    }
+
+    /* Personalizar el texto del menú de longitud */
+    .dataTables_length label {
+        color: #555; /* Cambiar color a gris intermedio */
+        font-size: 14px; /* Tamaño de la fuente */
+        font-family: 'Tahoma', sans-serif; /* Cambiar la fuente */
+    }
+
+    /* Personalizar los botones de paginación */
+    .dataTables_paginate .paginate_button {
+        background-color: #f8f9fa; /* Fondo gris claro */
+        color: #007bff; /* Texto azul */
+        border: 1px solid #ddd; /* Borde gris claro */
+        border-radius: 4px; /* Bordes redondeados */
+        margin: 2px; /* Espaciado entre botones */
+        padding: 5px 10px; /* Espaciado interno */
+        font-size: 13px; /* Tamaño de fuente */
+        font-family: 'Arial', sans-serif; /* Cambiar la fuente */
+    }
+
+    /* Botón activo de paginación */
+    .dataTables_paginate .paginate_button.current {
+        background-color: #007bff; /* Fondo azul */
+        color: white; /* Texto blanco */
+        border: 1px solid #007bff; /* Borde azul */
+    }
